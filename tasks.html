@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Tracker | Tasks</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-graduation-cap logo-icon"></i>
+            <h2>ExamTracker</h2>
+        </div>
+       <ul class="nav-links">
+            <li><a href="index.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a></li>
+            <li class="active"><a href="tasks.html"><i class="fa-solid fa-list-check"></i><span>Tasks</span></a></li>
+            <li><a href="time.html"><i class="fa-solid fa-clock"></i><span>Time & Calendar</span></a></li>
+            <li><a href="goals.html"><i class="fa-solid fa-trophy"></i><span>Goals & Badges</span></a></li>
+            <li><a href="focus.html"><i class="fa-solid fa-stopwatch"></i><span>Focus Timer</span></a></li>
+            <li><a href="events.html"><i class="fa-solid fa-calendar-plus"></i><span>Events</span></a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="exam-badge">
+                <i class="fa-solid fa-calendar-day"></i>
+                <div>
+                    <small>Exam Date</small>
+                    <strong>2026/08/10</strong>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="top-bar-right">
+                <span class="date-display" id="currentDate"></span>
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fa-solid fa-moon"></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <section class="page-header">
+                <h1><i class="fa-solid fa-list-check"></i> Task Manager</h1>
+                <p>Track your daily study goals — up to 10 tasks per day</p>
+            </section>
+
+            <!-- Date Picker -->
+            <section class="task-controls">
+                <div class="date-selector">
+                    <button class="nav-date-btn" id="prevDay"><i class="fa-solid fa-chevron-left"></i></button>
+                    <input type="date" id="taskDate" class="date-input">
+                    <button class="nav-date-btn" id="nextDay"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div class="task-counter">
+                    <span id="taskCount">0</span>/10 Tasks
+                </div>
+            </section>
+
+            <!-- Add Task -->
+            <section class="add-task-section">
+                <div class="add-task-form">
+                    <input type="text" id="taskInput" placeholder="Enter a new task..." maxlength="120" class="task-input">
+                    <button class="btn btn-primary" id="addTaskBtn">
+                        <i class="fa-solid fa-plus"></i> Add Task
+                    </button>
+                </div>
+                <p class="task-hint" id="taskHint"><i class="fa-solid fa-info-circle"></i> You can add up to 10 tasks per day</p>
+            </section>
+
+            <!-- Task List -->
+            <section class="task-list-section">
+                <div class="task-list" id="taskList">
+                    <div class="empty-state full-empty">
+                        <i class="fa-regular fa-clipboard"></i>
+                        <p>No tasks for this day</p>
+                        <small>Add your first task above to get started!</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Task Stats -->
+            <section class="task-stats">
+                <div class="stat-card">
+                    <div class="stat-icon study-icon"><i class="fa-solid fa-check"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalCompleted">0</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon phone-icon"><i class="fa-solid fa-hourglass"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalPending">0</h3>
+                        <p>Pending</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon task-icon"><i class="fa-solid fa-percent"></i></div>
+                    <div class="stat-info">
+                        <h3 id="completionRate">0%</h3>
+                        <p>Completion Rate</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Tracker | Events</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-graduation-cap logo-icon"></i>
+            <h2>ExamTracker</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a></li>
+            <li><a href="tasks.html"><i class="fa-solid fa-list-check"></i><span>Tasks</span></a></li>
+            <li><a href="time.html"><i class="fa-solid fa-clock"></i><span>Time & Calendar</span></a></li>
+            <li><a href="goals.html"><i class="fa-solid fa-trophy"></i><span>Goals & Badges</span></a></li>
+            <li><a href="focus.html"><i class="fa-solid fa-stopwatch"></i><span>Focus Timer</span></a></li>
+            <li class="active"><a href="events.html"><i class="fa-solid fa-calendar-plus"></i><span>Events</span></a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="exam-badge">
+                <i class="fa-solid fa-calendar-day"></i>
+                <div>
+                    <small>Exam Date</small>
+                    <strong>2026/08/10</strong>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Redesigned Top Bar -->
+        <header class="top-bar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="top-bar-right">
+                <span class="date-display" id="currentDate"></span>
+                <span class="motto-display">I Can & I Will</span>
+                <span class="badge-mini" id="dashBadge"><i class="fa-solid fa-medal"></i> <span>No Badge</span></span>
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fa-solid fa-moon"></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <section class="page-header">
+                <h1><i class="fa-solid fa-calendar-plus"></i> Upcoming Events</h1>
+                <p>Track your exams and milestones with live countdowns</p>
+            </section>
+
+            <!-- Tabs -->
+            <div class="events-tabs">
+                <button class="tab-btn active" onclick="switchTab('add')">Add Event</button>
+                <button class="tab-btn" onclick="switchTab('view')">View Events</button>
+            </div>
+
+            <!-- Tab: Add Event -->
+            <div id="tab-add" class="tab-content active">
+                <div class="event-form-card">
+                    <form id="eventForm">
+                        <div class="form-group">
+                            <label>Event Name</label>
+                            <input type="text" id="eventName" class="task-input" placeholder="e.g. Physics Midterm" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="eventDate" class="date-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Time</label>
+                            <input type="time" id="eventTime" class="task-input" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                            <i class="fa-solid fa-calendar-check"></i> Create Event
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tab: View Events -->
+            <div id="tab-view" class="tab-content">
+                <div class="events-list" id="eventsList">
+                    <!-- Events will be injected here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // === 1. UTILITIES & INIT ===
+        const loadEvents = () => JSON.parse(localStorage.getItem('examEvents')) || [];
+        const saveEvents = (data) => localStorage.setItem('examEvents', JSON.stringify(data));
+        
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        // Sidebar Toggle
+        document.getElementById('menuToggle')?.addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('open');
+        });
+
+        // Theme Toggle
+        document.getElementById('themeToggle')?.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            localStorage.setItem('examTheme', isLight ? 'light' : 'dark');
+            document.querySelector('#themeToggle i').className = isLight ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        });
+        if(localStorage.getItem('examTheme') === 'light') {
+            document.body.classList.add('light-mode');
+            document.querySelector('#themeToggle i').className = 'fa-solid fa-sun';
+        }
+
+        // Badge Check
+        const goalConfig = JSON.parse(localStorage.getItem('examGoals')) || {};
+        if(goalConfig.badge && new Date(goalConfig.badgeExp) > new Date()) {
+            const b = document.getElementById('dashBadge');
+            if(b) { b.classList.add('show'); b.querySelector('span').textContent = goalConfig.badge.charAt(0).toUpperCase() + goalConfig.badge.slice(1) + ' Badge'; }
+        }
+
+        // === 2. TAB LOGIC ===
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById('tab-' + tabName).classList.add('active');
+            
+            if (tabName === 'view') renderEvents();
+        }
+
+        // === 3. ADD EVENT ===
+        document.getElementById('eventForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('eventName').value;
+            const date = document.getElementById('eventDate').value;
+            const time = document.getElementById('eventTime').value;
+            
+            const events = loadEvents();
+            events.push({ id: Date.now(), name, date, time });
+            saveEvents(events);
+            
+            e.target.reset();
+            alert('Event Added Successfully!');
+            switchTab('view'); // Switch to list view immediately
+        });
+
+        // === 4. RENDER EVENTS & COUNTDOWN ===
+        function renderEvents() {
+            const list = document.getElementById('eventsList');
+            const events = loadEvents();
+            
+            if (events.length === 0) {
+                list.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:20px;">No events found. Add one to get started.</p>';
+                return;
+            }
+
+            // Sort by date
+            events.sort((a, b) => new Date(a.date + 'T' + a.time) - new Date(b.date + 'T' + b.time));
+
+            list.innerHTML = events.map(ev => `
+                <div class="event-card">
+                    <div class="event-info">
+                        <h3><i class="fa-solid fa-calendar-day" style="color:var(--accent-primary); margin-right:8px;"></i> ${ev.name}</h3>
+                        <p class="text-muted" style="color:var(--text-muted); font-size:0.85rem;">${ev.date} at ${ev.time}</p>
+                    </div>
+                    <div class="event-countdown" data-target="${ev.date}T${ev.time}">
+                        <div class="countdown-item"><span class="cd-days">00</span><small>Days</small></div>
+                        <div class="countdown-item"><span class="cd-hrs">00</span><small>Hrs</small></div>
+                        <div class="countdown-item"><span class="cd-min">00</span><small>Min</small></div>
+                        <div class="countdown-item"><span class="cd-sec">00</span><small>Sec</small></div>
+                    </div>
+                    <button class="event-delete" onclick="deleteEvent(${ev.id})">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+            
+            startCountdowns();
+        }
+
+        function deleteEvent(id) {
+            if(confirm('Delete this event?')) {
+                let events = loadEvents();
+                events = events.filter(e => e.id !== id);
+                saveEvents(events);
+                renderEvents();
+            }
+        }
+
+        function startCountdowns() {
+            const targets = document.querySelectorAll('.event-countdown');
+            targets.forEach(el => {
+                const target = new Date(el.dataset.target).getTime();
+                
+                const update = () => {
+                    const now = new Date().getTime();
+                    const diff = target - now;
+                    
+                    if (diff < 0) {
+                        el.innerHTML = '<span style="color:var(--accent-red); font-weight:bold;">Passed</span>';
+                        return;
+                    }
+                    
+                    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    const s = Math.floor((diff % (1000 * 60)) / 1000);
+                    
+                    el.querySelector('.cd-days').textContent = d;
+                    el.querySelector('.cd-hrs').textContent = String(h).padStart(2, '0');
+                    el.querySelector('.cd-min').textContent = String(m).padStart(2, '0');
+                    el.querySelector('.cd-sec').textContent = String(s).padStart(2, '0');
+                };
+                
+                update();
+                setInterval(update, 1000);
+            });
+        }
+
+        // Initial Load
+        renderEvents();
+    </script>
+</body>
+</html>

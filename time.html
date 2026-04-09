@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Tracker | Time & Calendar</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-graduation-cap logo-icon"></i>
+            <h2>ExamTracker</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a></li>
+            <li><a href="tasks.html"><i class="fa-solid fa-list-check"></i><span>Tasks</span></a></li>
+            <li class="active"><a href="time.html"><i class="fa-solid fa-clock"></i><span>Time & Calendar</span></a></li>
+            <li><a href="goals.html"><i class="fa-solid fa-trophy"></i><span>Goals & Badges</span></a></li>
+            <li><a href="focus.html"><i class="fa-solid fa-stopwatch"></i><span>Focus Timer</span></a></li>
+            <li><a href="events.html"><i class="fa-solid fa-calendar-plus"></i><span>Events</span></a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="exam-badge">
+                <i class="fa-solid fa-calendar-day"></i>
+                <div>
+                    <small>Exam Date</small>
+                    <strong>2026/08/10</strong>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="top-bar-right">
+                <span class="date-display" id="currentDate"></span>
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fa-solid fa-moon"></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <section class="page-header">
+                <h1><i class="fa-solid fa-clock"></i> Time & Calendar</h1>
+                <p>Log your daily study and phone usage time</p>
+            </section>
+
+            <!-- Time Entry Form -->
+            <section class="time-entry-card">
+                <h2><i class="fa-solid fa-pen-to-square"></i> Log Today's Time</h2>
+                <div class="time-entry-form">
+                    <div class="time-input-group">
+                        <label for="studyTimeInput">
+                            <i class="fa-solid fa-book-open"></i> Study Time (minutes)
+                        </label>
+                        <div class="time-inputs">
+                            <input type="number" id="studyHours" placeholder="Hrs" min="0" max="23" class="time-field">
+                            <span class="time-separator">:</span>
+                            <input type="number" id="studyMinutes" placeholder="Min" min="0" max="59" class="time-field">
+                        </div>
+                    </div>
+                    <div class="time-input-group">
+                        <label for="phoneTimeInput">
+                            <i class="fa-solid fa-mobile-screen"></i> Phone Usage (minutes)
+                        </label>
+                        <div class="time-inputs">
+                            <input type="number" id="phoneHours" placeholder="Hrs" min="0" max="23" class="time-field">
+                            <span class="time-separator">:</span>
+                            <input type="number" id="phoneMinutes" placeholder="Min" min="0" max="59" class="time-field">
+                        </div>
+                    </div>
+                    <div class="time-date-group">
+                        <label for="timeDate">Date</label>
+                        <input type="date" id="timeDate" class="date-input-small">
+                    </div>
+                    <button class="btn btn-primary btn-full" id="saveTimeBtn">
+                        <i class="fa-solid fa-save"></i> Save Time Entry
+                    </button>
+                </div>
+            </section>
+
+            <!-- Graphs -->
+            <section class="graph-section">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-chart-bar"></i> Study vs Phone Usage (Last 10 Days)</h2>
+                </div>
+                <div class="graph-container large-graph">
+                    <canvas id="timeChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Calendar -->
+            <section class="calendar-section">
+                <div class="section-header">
+                    <h2><i class="fa-regular fa-calendar"></i> Calendar View</h2>
+                    <div class="calendar-nav">
+                        <button class="nav-date-btn" id="prevMonth"><i class="fa-solid fa-chevron-left"></i></button>
+                        <span id="calendarMonthYear" class="calendar-title"></span>
+                        <button class="nav-date-btn" id="nextMonth"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Generated by JS -->
+                </div>
+            </section>
+
+            <!-- Time Stats -->
+            <section class="time-stats">
+                <div class="stat-card">
+                    <div class="stat-icon study-icon"><i class="fa-solid fa-book-open"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalStudy">0h</h3>
+                        <p>Total Study (10 days)</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon phone-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalPhone">0h</h3>
+                        <p>Total Phone (10 days)</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon task-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <div class="stat-info">
+                        <h3 id="ratioDisplay">--</h3>
+                        <p>Study:Phone Ratio</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon streak-icon"><i class="fa-solid fa-trophy"></i></div>
+                    <div class="stat-info">
+                        <h3 id="bestDay">--</h3>
+                        <p>Best Study Day</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

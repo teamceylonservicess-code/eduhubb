@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Tracker | Goals</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-graduation-cap logo-icon"></i>
+            <h2>ExamTracker</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a></li>
+            <li><a href="tasks.html"><i class="fa-solid fa-list-check"></i><span>Tasks</span></a></li>
+            <li><a href="time.html"><i class="fa-solid fa-clock"></i><span>Time & Calendar</span></a></li>
+            <li class="active"><a href="goals.html"><i class="fa-solid fa-trophy"></i><span>Goals & Badges</span></a></li>
+            <li><a href="focus.html"><i class="fa-solid fa-stopwatch"></i><span>Focus Timer</span></a></li>
+            <li><a href="events.html"><i class="fa-solid fa-calendar-plus"></i><span>Events</span></a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="exam-badge">
+                <i class="fa-solid fa-calendar-day"></i>
+                <div><small>Exam Date</small><strong>2026/08/10</strong></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            <div class="top-bar-right">
+                <span class="date-display" id="currentDate"></span>
+                <span class="motto-display">I Can & I Will</span>
+                <div class="theme-toggle" id="themeToggle"><i class="fa-solid fa-moon"></i></div>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <section class="page-header">
+                <h1><i class="fa-solid fa-trophy"></i> Weekly Goals</h1>
+                <p>Track your weekly targets and earn badges every Sunday by 12:00 PM</p>
+            </section>
+
+            <div class="goals-grid">
+                <div class="badge-display" id="currentBadge">
+                    <i class="fa-solid fa-medal badge-icon"></i>
+                    <div class="badge-info">
+                        <h3 id="badgeName">No Badge</h3>
+                        <p id="badgeExpiry">Complete this week's goals to earn one!</p>
+                    </div>
+                </div>
+
+                <div class="goal-cards">
+                    <div class="goal-card" id="goalStudy">
+                        <div class="goal-header">
+                            <span><i class="fa-solid fa-book-open"></i> Study Time</span>
+                            <span class="goal-target" id="targetStudy">70h 0m</span>
+                        </div>
+                        <div class="progress-bar-track"><div class="progress-bar-fill" id="progressStudy" style="width:0%"></div></div>
+                        <div class="goal-meta"><span id="currentStudy">0h 0m</span> completed</div>
+                    </div>
+
+                    <div class="goal-card" id="goalPhone">
+                        <div class="goal-header">
+                            <span><i class="fa-solid fa-mobile-screen"></i> Phone Limit</span>
+                            <span class="goal-target" id="targetPhone">< 24h</span>
+                        </div>
+                        <div class="progress-bar-track"><div class="progress-bar-fill" id="progressPhone" style="width:0%"></div></div>
+                        <div class="goal-meta"><span id="currentPhone">0h 0m</span> used</div>
+                    </div>
+
+                    <div class="goal-card" id="goalTasks">
+                        <div class="goal-header">
+                            <span><i class="fa-solid fa-list-check"></i> Tasks Completed</span>
+                            <span class="goal-target" id="targetTasks">≥ 30</span>
+                        </div>
+                        <div class="progress-bar-track"><div class="progress-bar-fill" id="progressTasks" style="width:0%"></div></div>
+                        <div class="goal-meta"><span id="currentTasks">0</span> completed</div>
+                    </div>
+                </div>
+
+                <div class="custom-goals-section" id="customGoalsSection"></div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

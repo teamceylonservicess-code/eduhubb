@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Tracker | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="icon" href="https://i.postimg.cc/QMxg0dfp/cropped-circle-image-(7).png" type="image/png">
+</head>
+<body>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-graduation-cap logo-icon"></i>
+            <h2>ExamTracker</h2>
+        </div>
+        <ul class="nav-links">
+            <li class="active"><a href="index.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a></li>
+            <li><a href="tasks.html"><i class="fa-solid fa-list-check"></i><span>Tasks</span></a></li>
+            <li><a href="time.html"><i class="fa-solid fa-clock"></i><span>Time & Calendar</span></a></li>
+            <li><a href="goals.html"><i class="fa-solid fa-trophy"></i><span>Goals & Badges</span></a></li>
+            <li><a href="focus.html"><i class="fa-solid fa-stopwatch"></i><span>Focus Timer</span></a></li>
+            <li><a href="events.html"><i class="fa-solid fa-calendar-plus"></i><span>Events</span></a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="exam-badge"><i class="fa-solid fa-calendar-day"></i><div><small>Exam Date</small><strong>2026/08/10</strong></div></div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            <div class="top-bar-right">
+                <span class="date-display" id="currentDate"></span>
+                <span class="motto-display">I Can & I Will</span>
+                <span class="badge-mini" id="dashBadge"><i class="fa-solid fa-medal"></i> <span>No Badge</span></span>
+                <div class="theme-toggle" id="themeToggle"><i class="fa-solid fa-moon"></i></div>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <section class="hero-counter">
+                <div class="counter-card">
+                    <div class="counter-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+                    <div class="counter-info">
+                        <h1 id="daysRemaining" class="counter-number">--</h1>
+                        <p class="counter-label">Days Until Exam</p>
+                        <p class="counter-date">August 10, 2026</p>
+                    </div>
+                    <div class="counter-sub">
+                        <div class="sub-item"><span id="weeksRemaining">--</span><small>Weeks</small></div>
+                        <div class="sub-item"><span id="hoursRemaining">--</span><small>Hours Left</small></div>
+                        <div class="sub-item"><span id="totalStudiedHours" class="highlight-value">--</span><small>Total Studied</small></div>
+                    </div>
+                </div>
+
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon study-icon"><i class="fa-solid fa-book-open"></i></div>
+                        <div class="stat-info"><h3 id="yesterdayStudyTime">--</h3><p>Yesterday's Study</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon phone-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                        <div class="stat-info"><h3 id="yesterdayPhoneTime">--</h3><p>Yesterday's Phone</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon task-icon"><i class="fa-solid fa-check-double"></i></div>
+                        <div class="stat-info"><h3 id="completedTasks">0/10</h3><p>Tasks Done</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon streak-icon"><i class="fa-solid fa-fire"></i></div>
+                        <div class="stat-info"><h3 id="studyStreak">0</h3><p>Day Streak</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-clipboard-list"></i> Today's Tasks</h2>
+                    <a href="tasks.html" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="tasks-preview" id="todayTasksPreview"></div>
+            </section>
+
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-chart-line"></i> Last 10 Days Overview</h2>
+                    <a href="time.html" class="view-all">Full Details <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="graph-container"><canvas id="dashboardChart"></canvas></div>
+            </section>
+
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-bullseye"></i> Exam Preparation Progress</h2>
+                </div>
+                <div class="progress-card">
+                    <div class="progress-info"><span>Time Remaining</span><span id="progressPercent">0%</span></div>
+                    <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill" style="width: 0%"></div></div>
+                    <div class="progress-meta"><span>Started: <strong id="startDate">--</strong></span><span>Exam: <strong>2026/08/10</strong></span></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="floatingTimer" class="floating-timer hidden">
+        <div class="floating-header"><span id="floatMode">Focus</span><button class="close-float" id="restoreFloat"><i class="fa-solid fa-expand"></i></button></div>
+        <div class="floating-time" id="floatTime">25:00</div>
+        <div class="floating-controls">
+            <button id="floatStart"><i class="fa-solid fa-play"></i></button>
+            <button id="floatReset"><i class="fa-solid fa-rotate-right"></i></button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

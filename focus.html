@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Tracker | Focus Timer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-graduation-cap logo-icon"></i><h2>ExamTracker</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a></li>
+            <li><a href="tasks.html"><i class="fa-solid fa-list-check"></i><span>Tasks</span></a></li>
+            <li><a href="time.html"><i class="fa-solid fa-clock"></i><span>Time & Calendar</span></a></li>
+            <li><a href="goals.html"><i class="fa-solid fa-trophy"></i><span>Goals & Badges</span></a></li>
+            <li class="active"><a href="focus.html"><i class="fa-solid fa-stopwatch"></i><span>Focus Timer</span></a></li>
+            <li><a href="events.html"><i class="fa-solid fa-calendar-plus"></i><span>Events</span></a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            <div class="top-bar-right">
+                <span class="date-display" id="currentDate"></span>
+                <span class="motto-display">I Can & I Will</span>
+                <div class="theme-toggle" id="themeToggle"><i class="fa-solid fa-moon"></i></div>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <section class="page-header">
+                <h1><i class="fa-solid fa-stopwatch"></i> Focus Timer</h1>
+                <p>Stay productive with the Pomodoro technique</p>
+            </section>
+
+            <div class="timer-container">
+                <div class="timer-modes">
+                    <button class="mode-btn active" data-mode="work">Focus (25m)</button>
+                    <button class="mode-btn" data-mode="short">Short Break (5m)</button>
+                    <button class="mode-btn" data-mode="long">Long Break (15m)</button>
+                </div>
+                
+                <div class="timer-circle">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="timer-bg" cx="50" cy="50" r="45"/>
+                        <circle class="timer-progress" id="timerProgress" cx="50" cy="50" r="45" stroke-dasharray="282.7" stroke-dashoffset="0"/>
+                    </svg>
+                    <div class="timer-display">
+                        <h2 id="timerText">25:00</h2>
+                        <p id="timerStatus">Ready to focus</p>
+                    </div>
+                </div>
+
+                <div class="timer-controls">
+                    <button class="btn btn-outline" id="timerReset"><i class="fa-solid fa-rotate-right"></i></button>
+                    <button class="btn btn-primary" id="timerStart"><i class="fa-solid fa-play"></i> Start</button>
+                    <button class="btn btn-outline" id="timerMinimize"><i class="fa-solid fa-compress"></i> Minimize</button>
+                </div>
+
+                <div class="sessions-log">
+                    <h3>Today's Sessions</h3>
+                    <div id="sessionsList"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Timer Widget (renders on all pages if active) -->
+    <div id="floatingTimer" class="floating-timer hidden">
+        <div class="floating-header">
+            <span id="floatMode">Focus</span>
+            <button class="close-float" id="restoreFloat"><i class="fa-solid fa-expand"></i></button>
+        </div>
+        <div class="floating-time" id="floatTime">25:00</div>
+        <div class="floating-controls">
+            <button id="floatStart"><i class="fa-solid fa-play"></i></button>
+            <button id="floatReset"><i class="fa-solid fa-rotate-right"></i></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Tracker | Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-graduation-cap logo-icon"></i><h2>ExamTracker</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a></li>
+            <li><a href="tasks.html"><i class="fa-solid fa-list-check"></i><span>Tasks</span></a></li>
+            <li><a href="time.html"><i class="fa-solid fa-clock"></i><span>Time & Calendar</span></a></li>
+            <li><a href="goals.html"><i class="fa-solid fa-trophy"></i><span>Goals & Badges</span></a></li>
+            <li><a href="focus.html"><i class="fa-solid fa-stopwatch"></i><span>Focus Timer</span></a></li>
+            <li><a href="events.html"><i class="fa-solid fa-calendar-plus"></i><span>Events</span></a></li>
+            <li class="active"><a href="admin.html"><i class="fa-solid fa-gear"></i><span>Admin</span></a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            <div class="top-bar-right">
+                <span class="date-display" id="currentDate"></span>
+                <div class="theme-toggle" id="themeToggle"><i class="fa-solid fa-moon"></i></div>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <section class="page-header">
+                <h1><i class="fa-solid fa-gear"></i> Admin Panel</h1>
+                <p>Configure goals, badge thresholds, and system settings</p>
+            </section>
+
+            <section class="admin-grid">
+                <div class="admin-card">
+                    <h3>Weekly Goal Thresholds</h3>
+                    <form id="goalSettingsForm">
+                        <div class="form-group">
+                            <label>Study Target (minutes)</label>
+                            <input type="number" id="adminStudy" min="0" class="admin-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Limit (minutes)</label>
+                            <input type="number" id="adminPhone" min="0" class="admin-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Tasks Target (count)</label>
+                            <input type="number" id="adminTasks" min="0" class="admin-input">
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Save Goals</button>
+                    </form>
+                </div>
+
+                <div class="admin-card">
+                    <h3>Badge Configuration</h3>
+                    <div class="badge-config">
+                        <p>Gold: <strong>3 goals</strong></p>
+                        <p>Silver: <strong>2 goals</strong></p>
+                        <p>Bronze: <strong>1 goal</strong></p>
+                        <button class="btn btn-danger" id="resetBadgeBtn"><i class="fa-solid fa-rotate-right"></i> Force Reset Badge</button>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <h3>System Data</h3>
+                    <div class="data-actions">
+                        <button class="btn btn-outline" id="exportDataBtn"><i class="fa-solid fa-download"></i> Export Data</button>
+                        <button class="btn btn-outline" id="clearAllBtn"><i class="fa-solid fa-trash"></i> Clear All Data</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
